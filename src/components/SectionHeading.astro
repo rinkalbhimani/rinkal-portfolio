@@ -1,0 +1,8 @@
+---
+const { kicker, title, description } = Astro.props;
+---
+<div class="mb-10 max-w-2xl">
+  <p class="section-kicker mb-4">{kicker}</p>
+  <h2 class="section-title">{title}</h2>
+  {description && <p class="muted mt-4 max-w-xl text-base leading-7">{description}</p>}
+</div>

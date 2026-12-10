@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+const links = [ ['About', '#about'], ['Skills', '#skills'], ['Experience', '#experience'], ['Projects', '#projects'], ['Contact', '#contact'] ];
+---
+<header class="sticky top-0 z-50 border-b border-neutral-200/80 bg-[#fafaf9]/90 backdrop-blur-xl">
+  <div class="container-shell flex h-[76px] items-center justify-between gap-6">
+    <a href="#home" class="focus-ring text-lg font-bold tracking-tight">{site.name}<span class="text-[#db1580]">.</span></a>
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+      {links.map(([label, href]) => <a class="focus-ring text-sm text-neutral-600 transition hover:text-[#db1580]" href={href}>{label}</a>)}
+    </nav>
+    <a href="#contact" class="focus-ring rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#db1580]">Let’s talk <span aria-hidden="true">↗</span></a>
+  </div>
+  <nav class="container-shell flex gap-5 overflow-x-auto pb-3 md:hidden" aria-label="Mobile navigation">
+    {links.map(([label, href]) => <a class="whitespace-nowrap text-xs text-neutral-600" href={href}>{label}</a>)}
+  </nav>
+</header>

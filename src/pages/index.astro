@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { site, skills, experience, projects } from '../data/site';
+---
+<BaseLayout>
+  <Header />
+  <main>
+    <section id="home" class="container-shell grid min-h-[660px] items-center gap-14 py-24 lg:grid-cols-[1.35fr_.65fr] lg:py-28">
+      <div>
+        <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-600">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>{site.availability}
+        </div>
+        <p class="section-kicker mb-5">Hello, I’m {site.name}</p>
+        <h1 class="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-.065em] sm:text-6xl lg:text-7xl">Building digital experiences <span class="text-[#db1580]">that work.</span></h1>
+        <p class="muted mt-7 max-w-2xl text-lg leading-8">{site.intro}</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#projects" class="focus-ring rounded-full bg-neutral-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#db1580]">Explore my work <span aria-hidden="true">↗</span></a>
+          <a href={site.resume} download class="focus-ring rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold transition hover:border-neutral-900">Download resume ↓</a>
+        </div>
+        <div class="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-sm text-neutral-500">
+          <span>⌖ {site.location}</span><span>WordPress · WooCommerce · Automation</span>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[360px]">
+        <div class="absolute -inset-5 rounded-[2rem] border border-dashed border-neutral-300"></div>
+        <div class="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[1.7rem] bg-neutral-900 p-7 text-white">
+          <div class="flex items-center justify-between text-xs text-neutral-400"><span>PORTFOLIO / 2026</span><span>01 — 06</span></div>
+          <div>
+            <div class="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#db1580] text-3xl font-semibold">RB</div>
+            <p class="text-3xl font-semibold tracking-tight">Code with purpose.</p>
+            <p class="mt-3 max-w-[230px] text-sm leading-6 text-neutral-400">Web development, custom WordPress and useful automation.</p>
+          </div>
+          <div class="flex items-end justify-between border-t border-white/15 pt-5"><span class="text-xs text-neutral-400">{site.name}</span><span class="text-2xl text-[#f08abd]">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="border-y border-neutral-200 bg-white py-24">
+      <div class="container-shell grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+        <div><p class="section-kicker mb-4">01 / About</p><h2 class="section-title">A little about<br />what I do.</h2></div>
+        <div class="max-w-3xl">
+          <p class="text-2xl font-medium leading-relaxed tracking-tight">I’m a WordPress Developer with 2+ years of experience building and maintaining practical, easy-to-manage websites.</p>
+          <p class="muted mt-6 leading-8">My work focuses on custom WordPress websites and plugins, WooCommerce functionality, responsive layouts, ACF-powered content structures and REST API integrations. I also build AI-powered workflow automations with Make.com and n8n for content generation and multi-platform publishing.</p>
+          <p class="muted mt-4 leading-8">I value clean implementation, practical problem-solving and experiences that are straightforward for people to use.</p>
+          <div class="mt-8 flex flex-wrap gap-3"><span class="rounded-full bg-neutral-100 px-4 py-2 text-sm">Custom WordPress</span><span class="rounded-full bg-neutral-100 px-4 py-2 text-sm">E-commerce</span><span class="rounded-full bg-neutral-100 px-4 py-2 text-sm">API integrations</span><span class="rounded-full bg-neutral-100 px-4 py-2 text-sm">AI automation</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="container-shell py-24">
+      <SectionHeading kicker="02 / Toolkit" title="Skills & technologies" description="Tools and technologies I use to build, customize and connect digital products." />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.map((group, i) => <article class="soft-card p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-neutral-200/50">
+          <div class="mb-6 flex items-center justify-between"><h3 class="text-lg font-semibold">{group.title}</h3><span class="text-xs text-neutral-400">0{i + 1}</span></div>
+          <div class="flex flex-wrap gap-2">{group.items.map(item => <span class="rounded-lg bg-neutral-100 px-3 py-2 text-xs font-medium text-neutral-700">{item}</span>)}</div>
+        </article>)}
+      </div>
+    </section>
+
+    <section id="experience" class="border-y border-neutral-200 bg-white py-24">
+      <div class="container-shell">
+        <SectionHeading kicker="03 / Experience" title="Where I’ve worked" description="Professional experience across website development and WordPress solutions." />
+        <div class="max-w-4xl">
+          {experience.map((job, i) => <article class="grid gap-4 border-t border-neutral-200 py-8 md:grid-cols-[.7fr_1.3fr]">
+            <div><p class="text-sm font-semibold">{job.period}</p><p class="muted mt-1 text-sm">{job.location}</p></div>
+            <div><h3 class="text-xl font-semibold">{job.role}</h3><p class="mt-1 text-sm text-[#db1580]">{job.company}</p><ul class="muted mt-4 space-y-2 text-sm leading-6">{job.points.map(point => <li class="flex gap-3"><span class="text-[#db1580]">↳</span><span>{point}</span></li>)}</ul></div>
+          </article>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="container-shell py-24">
+      <SectionHeading kicker="04 / Selected work" title="Projects I’ve worked on" description="A selection of development and automation projects. Add live project links and screenshots when you are ready to publish them." />
+      <div class="grid gap-4 md:grid-cols-2">
+        {projects.map(project => <article class="soft-card group flex min-h-[280px] flex-col p-7 transition hover:-translate-y-1 hover:border-neutral-300 hover:shadow-xl hover:shadow-neutral-200/60">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold tracking-widest text-neutral-400">{project.number} / PROJECT</span>{project.link ? <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title}`} class="text-2xl transition group-hover:-translate-y-1 group-hover:translate-x-1">↗</a> : <span class="text-2xl transition group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>}</div>
+          <p class="section-kicker mt-8">{project.type}</p>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight">{project.title}</h3>
+          <p class="muted mt-3 flex-1 text-sm leading-7">{project.description}</p>
+          <div class="mt-6 flex flex-wrap gap-2">{project.tags.map(tag => <span class="rounded-full bg-neutral-100 px-3 py-1.5 text-[11px] font-medium text-neutral-600">{tag}</span>)}</div>
+          <p class="mt-5 border-t border-neutral-100 pt-4 text-xs font-medium text-neutral-500">{project.outcome}</p>
+        </article>)}
+      </div>
+    </section>
+
+    <section class="bg-neutral-900 py-20 text-white">
+      <div class="container-shell grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+        <div><p class="section-kicker mb-4">05 / Next step</p><h2 class="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Have a website or automation project in mind?</h2><p class="mt-4 max-w-xl text-sm leading-7 text-neutral-400">I’m interested in connecting with teams and people building useful digital experiences.</p></div>
+        <a href="#contact" class="focus-ring inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-neutral-900 transition hover:bg-[#f8d7e9]">Let’s connect <span>↗</span></a>
+      </div>
+    </section>
+
+    <section id="contact" class="container-shell py-24">
+      <div class="grid gap-12 lg:grid-cols-[1fr_.8fr]">
+        <div><SectionHeading kicker="06 / Contact" title="Let’s make something useful." description="For job opportunities, collaborations or project discussions, feel free to reach out." /><p class="muted text-sm">Based in {site.location}.<br />Phone: {site.phone}</p></div>
+        <div class="soft-card p-7 sm:p-9">
+          <p class="section-kicker mb-3">Get in touch</p><h3 class="text-2xl font-semibold">Have a conversation.</h3>
+          <p class="muted mt-3 text-sm leading-7">For job opportunities, collaborations or project discussions, contact me using the details below.</p>
+          <a href={`mailto:${site.email}`} class="mt-7 inline-flex max-w-full break-all items-center gap-3 text-lg font-semibold text-[#db1580] hover:underline">{site.email} <span>↗</span></a>
+          <div class="mt-8 border-t border-neutral-200 pt-6"><p class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Connect</p><div class="mt-4 flex flex-wrap gap-4 text-sm font-medium"><a class="hover:text-[#db1580]" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="hover:text-[#db1580]" href={site.resume} download>Download resume ↓</a></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-neutral-200 py-7"><div class="container-shell flex flex-col justify-between gap-3 text-xs text-neutral-500 sm:flex-row"><span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span><a href="#home" class="hover:text-[#db1580]">Back to top ↑</a></div></footer>
+</BaseLayout>
