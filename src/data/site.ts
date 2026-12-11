@@ -11,11 +11,11 @@ export const site = {
   heroKicker: "HELLO, I'M RINKAL BHIMANI.",
   heroHeading: 'I build websites that make an impact.',
   heroDescription:
-    'WordPress Developer with 2+ years of experience crafting custom themes, plugins, WooCommerce solutions, and AI-powered workflow automations.',
+    'WordPress Developer with 2+ years of experience crafting responsive WordPress websites, WooCommerce solutions, and AI-powered workflow automations.',
   intro:
-    'WordPress Developer with 2+ years of experience building and maintaining WordPress websites, custom plugins, WooCommerce functionality and responsive layouts using Elementor Pro and Bricks Builder.',
+    'WordPress Developer with 2+ years of experience building and maintaining WordPress websites, WooCommerce functionality and responsive layouts using Elementor Pro and Bricks Builder.',
   aboutParagraphs: [
-    'WordPress Developer with 2+ years of experience building and maintaining WordPress websites, custom plugins, WooCommerce functionality and responsive layouts using Elementor Pro and Bricks Builder.',
+    'WordPress Developer with 2+ years of experience building and maintaining WordPress websites, WooCommerce functionality and responsive layouts using Elementor Pro and Bricks Builder.',
     'Skilled in PHP, JavaScript, ACF, Custom Post Types and WordPress REST API integrations.',
     'Also experienced in building AI-powered workflow automations with Make.com and n8n for automated content generation and multi-platform publishing.',
   ],
@@ -45,7 +45,6 @@ export const skills: SkillGroup[] = [
       'Bricks Builder',
       'ACF Pro',
       'Custom Post Types',
-      'Custom Plugin Development',
       'WordPress REST API',
       'Shopify',
     ],
@@ -79,27 +78,50 @@ export const skills: SkillGroup[] = [
 ];
 
 export interface ExperienceItem {
+  stage: string;
+  kind: 'training' | 'employment';
   role: string;
-  company: string;
+  company?: string;
   period: string;
   location: string;
+  description?: string;
+  pointsLabel: string;
   points: string[];
 }
 
 export const experience: ExperienceItem[] = [
   {
+    stage: 'Stage 01 · Training',
+    kind: 'training',
+    role: 'PHP & WordPress Trainee',
+    period: 'May 2024 – November 2024',
+    location: 'Practical Training',
+    description: 'Completed practical training in PHP and WordPress development.',
+    pointsLabel: 'Training Topics',
+    points: [
+      'PHP fundamentals.',
+      'WordPress fundamentals.',
+      'WordPress website development.',
+      'HTML, CSS and JavaScript basics.',
+      'Understanding WordPress themes and plugins.',
+    ],
+  },
+  {
+    stage: 'Stage 02 · Employment',
+    kind: 'employment',
     role: 'WordPress Developer',
     company: 'Outright Solutions Pvt. Ltd. (Crescentek)',
-    period: 'May 2024 – Present',
+    period: 'November 2024 – Present',
     location: 'On-site',
+    pointsLabel: 'Key Responsibilities',
     points: [
-      'Develop responsive WordPress websites using Elementor Pro and Bricks Builder.',
-      'Build custom WordPress plugins.',
-      'Create dynamic content using ACF Pro and Custom Post Types.',
-      'Maintain live websites, troubleshoot issues and fix bugs.',
-      'Develop real estate and property listing websites.',
-      'Manage Shopify stores.',
-      'Build workflow automations using Make.com.',
+      'Develop and customize responsive WordPress websites using Elementor Pro and Bricks Builder.',
+      'Create dynamic content structures using ACF Pro and Custom Post Types.',
+      'Maintain and update live WordPress websites.',
+      'Troubleshoot issues, debug errors and fix website bugs.',
+      'Work on real estate and property listing websites.',
+      'Manage and maintain Shopify stores.',
+      'Build workflow automations using Make.com and n8n.',
     ],
   },
 ];
