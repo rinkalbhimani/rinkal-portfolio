@@ -1,0 +1,48 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="border-t border-[#F4F1E9]/15 bg-[#112C26] py-10 text-[#F4F1E9]/80">
+  <div class="container-editorial flex flex-col justify-between gap-6 md:flex-row md:items-center">
+    <div>
+      <p class="font-serif-editorial text-lg font-medium text-[#F4F1E9]">{site.name}</p>
+      <p class="mt-0.5 font-mono-tech text-xs tracking-[0.14em] text-[#D7A36A] uppercase">
+        {site.role}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-6 text-xs font-mono-tech tracking-wider uppercase">
+      <a
+        href={`mailto:${site.email}`}
+        class="focus-ring transition-colors hover:text-[#D7A36A]"
+      >
+        Email
+      </a>
+      <a
+        href={site.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="focus-ring transition-colors hover:text-[#D7A36A]"
+      >
+        LinkedIn ↗
+      </a>
+      <a
+        href={site.resume}
+        download
+        class="focus-ring transition-colors hover:text-[#D7A36A]"
+      >
+        Resume ↓
+      </a>
+      <a
+        href="#home"
+        class="focus-ring text-[#D7A36A] transition-colors hover:text-[#F4F1E9]"
+      >
+        Back to top ↑
+      </a>
+    </div>
+  </div>
+
+  <div class="container-editorial mt-8 border-t border-[#F4F1E9]/10 pt-6 text-xs text-[#F4F1E9]/50">
+    <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+  </div>
+</footer>

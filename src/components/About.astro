@@ -1,0 +1,75 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="about" class="border-b border-[#252B29]/12 bg-[#FFFFFF] py-20 sm:py-28">
+  <div class="container-editorial grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+    <!-- Left Column: Section Title & Education Ledger -->
+    <div class="reveal flex flex-col justify-between gap-10">
+      <div>
+        <div class="mb-4 flex items-center gap-3">
+          <span class="font-mono-tech text-xs tracking-[0.18em] text-[#D7A36A]">01</span>
+          <span class="h-[1px] w-6 bg-[#252B29]/20"></span>
+          <span class="tech-label text-[#737C75]">About</span>
+        </div>
+        <h2 class="editorial-heading text-3xl text-[#183D35] sm:text-4xl lg:text-[2.85rem]">
+          Thoughtful code, practical architecture.
+        </h2>
+      </div>
+
+      <!-- Education Block -->
+      <div class="border-t border-[#252B29]/12 pt-7">
+        <p class="tech-label mb-3 text-[#737C75]">Education</p>
+        <div class="border-l-2 border-[#D7A36A] pl-5">
+          <p class="font-serif-editorial text-xl font-medium text-[#252B29]">
+            {site.education.degree}
+          </p>
+          <p class="mt-1 text-sm font-medium text-[#183D35]">
+            {site.education.institution}
+          </p>
+          <p class="mt-1.5 font-mono-tech text-xs tracking-wider text-[#737C75]">
+            {site.education.period}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Editorial Narrative -->
+    <div class="reveal space-y-6">
+      <p class="font-serif-editorial text-xl leading-relaxed text-[#252B29] sm:text-2xl sm:leading-[1.5]">
+        {site.aboutParagraphs[0]}
+      </p>
+
+      <div class="h-[1px] w-16 bg-[#D7A36A]"></div>
+
+      <p class="text-base leading-8 text-[#737C75] sm:text-[1.05rem]">
+        {site.aboutParagraphs[1]}
+      </p>
+
+      <p class="text-base leading-8 text-[#737C75] sm:text-[1.05rem]">
+        {site.aboutParagraphs[2]}
+      </p>
+
+      <div class="grid grid-cols-2 gap-6 border-t border-[#252B29]/12 pt-8 sm:grid-cols-3">
+        <div>
+          <span class="block font-serif-editorial text-2xl text-[#183D35]">2+ Years</span>
+          <span class="mt-1 block font-mono-tech text-[11px] tracking-wider text-[#737C75] uppercase">
+            WordPress Dev
+          </span>
+        </div>
+        <div>
+          <span class="block font-serif-editorial text-2xl text-[#183D35]">Custom</span>
+          <span class="mt-1 block font-mono-tech text-[11px] tracking-wider text-[#737C75] uppercase">
+            Plugins & Themes
+          </span>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <span class="block font-serif-editorial text-2xl text-[#183D35]">AI + APIs</span>
+          <span class="mt-1 block font-mono-tech text-[11px] tracking-wider text-[#737C75] uppercase">
+            Make.com & n8n
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

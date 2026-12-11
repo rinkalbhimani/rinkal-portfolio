@@ -1,0 +1,189 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="bg-[#183D35] py-20 text-[#F4F1E9] sm:py-28">
+  <div class="container-editorial grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+    <!-- Left Column: Heading & Direct Contact Details -->
+    <div class="reveal flex flex-col justify-between gap-10">
+      <div>
+        <div class="mb-4 flex items-center gap-3">
+          <span class="font-mono-tech text-xs tracking-[0.18em] text-[#D7A36A]">05</span>
+          <span class="h-[1px] w-6 bg-[#F4F1E9]/25"></span>
+          <span class="tech-label text-[#D7A36A]">Contact</span>
+        </div>
+
+        <h2 class="font-serif-editorial text-3xl leading-[1.12] font-medium tracking-[-0.02em] text-[#F4F1E9] sm:text-4xl lg:text-[3rem]">
+          Have a project in mind? <span class="italic text-[#D7A36A]">Let's build something meaningful.</span>
+        </h2>
+
+        <p class="mt-6 max-w-md text-base leading-7 text-[#F4F1E9]/75">
+          Available for WordPress development, custom plugins, WooCommerce builds, and workflow automation projects.
+        </p>
+      </div>
+
+      <!-- Contact Ledger -->
+      <dl class="space-y-5 border-t border-[#F4F1E9]/15 pt-8">
+        <div class="grid gap-1 sm:grid-cols-[110px_1fr] sm:items-baseline">
+          <dt class="font-mono-tech text-xs tracking-[0.16em] text-[#D7A36A] uppercase">Email</dt>
+          <dd>
+            <a
+              href={`mailto:${site.email}`}
+              class="focus-ring break-all text-base font-medium text-[#F4F1E9] transition-colors hover:text-[#D7A36A]"
+            >
+              {site.email}
+            </a>
+          </dd>
+        </div>
+
+        <div class="grid gap-1 sm:grid-cols-[110px_1fr] sm:items-baseline">
+          <dt class="font-mono-tech text-xs tracking-[0.16em] text-[#D7A36A] uppercase">Phone</dt>
+          <dd>
+            <a
+              href={site.phoneHref}
+              class="focus-ring text-base font-medium text-[#F4F1E9] transition-colors hover:text-[#D7A36A]"
+            >
+              {site.phone}
+            </a>
+          </dd>
+        </div>
+
+        <div class="grid gap-1 sm:grid-cols-[110px_1fr] sm:items-baseline">
+          <dt class="font-mono-tech text-xs tracking-[0.16em] text-[#D7A36A] uppercase">LinkedIn</dt>
+          <dd>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-ring inline-flex items-center gap-2 text-base font-medium text-[#F4F1E9] transition-colors hover:text-[#D7A36A]"
+            >
+              <span>Connect on LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </dd>
+        </div>
+
+        <div class="grid gap-1 sm:grid-cols-[110px_1fr] sm:items-baseline">
+          <dt class="font-mono-tech text-xs tracking-[0.16em] text-[#D7A36A] uppercase">Location</dt>
+          <dd class="text-base text-[#F4F1E9]/85">{site.location}.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Right Column: Contact Form with Real Mailto Fallback -->
+    <div class="reveal border border-[#F4F1E9]/15 bg-[#112C26]/70 p-7 sm:p-10">
+      <div class="mb-7 flex items-center justify-between border-b border-[#F4F1E9]/12 pb-4">
+        <span class="font-mono-tech text-xs tracking-[0.16em] text-[#D7A36A] uppercase">
+          Send a Message
+        </span>
+        <span class="font-mono-tech text-[11px] text-[#F4F1E9]/50 uppercase">
+          Direct Email Draft
+        </span>
+      </div>
+
+      <form id="contact-form" class="space-y-6" novalidate data-recipient={site.email}>
+        <div>
+          <label for="contact-name" class="mb-2 block font-mono-tech text-xs tracking-[0.14em] text-[#F4F1E9]/80 uppercase">
+            Name
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Your full name"
+            class="focus-ring w-full border border-[#F4F1E9]/20 bg-[#183D35] px-4 py-3.5 text-sm text-[#F4F1E9] placeholder-[#F4F1E9]/40 transition-colors focus:border-[#D7A36A]"
+          />
+        </div>
+
+        <div>
+          <label for="contact-email" class="mb-2 block font-mono-tech text-xs tracking-[0.14em] text-[#F4F1E9]/80 uppercase">
+            Email
+          </label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="focus-ring w-full border border-[#F4F1E9]/20 bg-[#183D35] px-4 py-3.5 text-sm text-[#F4F1E9] placeholder-[#F4F1E9]/40 transition-colors focus:border-[#D7A36A]"
+          />
+        </div>
+
+        <div>
+          <label for="contact-message" class="mb-2 block font-mono-tech text-xs tracking-[0.14em] text-[#F4F1E9]/80 uppercase">
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            required
+            placeholder="Tell me about your project, timeline, or goals..."
+            class="focus-ring w-full resize-y border border-[#F4F1E9]/20 bg-[#183D35] px-4 py-3.5 text-sm text-[#F4F1E9] placeholder-[#F4F1E9]/40 transition-colors focus:border-[#D7A36A]"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="focus-ring inline-flex w-full cursor-pointer items-center justify-center gap-3 bg-[#D7A36A] px-6 py-4 font-mono-tech text-xs font-bold tracking-[0.16em] text-[#112C26] uppercase transition-colors duration-200 hover:bg-[#F4F1E9]"
+        >
+          <span>Compose in Email App</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <p
+          id="contact-feedback"
+          role="status"
+          aria-live="polite"
+          class="hidden border border-[#D7A36A]/40 bg-[#183D35] px-4 py-3 text-xs leading-6 text-[#F4F1E9]/90"
+        ></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('contact-feedback') as HTMLParagraphElement | null;
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!feedback) return;
+
+    const nameInput = document.getElementById('contact-name') as HTMLInputElement | null;
+    const emailInput = document.getElementById('contact-email') as HTMLInputElement | null;
+    const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+
+    const name = nameInput?.value.trim() ?? '';
+    const email = emailInput?.value.trim() ?? '';
+    const message = messageInput?.value.trim() ?? '';
+    const recipient = form.dataset.recipient || 'rinkalbhimani24@gmail.com';
+
+    if (!name || !email || !message) {
+      feedback.textContent = 'Please complete your name, email, and message before continuing.';
+      feedback.classList.remove('hidden');
+      return;
+    }
+
+    if (emailInput && !emailInput.checkValidity()) {
+      feedback.textContent = 'Please enter a valid email address.';
+      feedback.classList.remove('hidden');
+      emailInput.focus();
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+    const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+    feedback.innerHTML = `Opening your default email client to send this draft to <a href="${mailtoUrl}" class="underline text-[#D7A36A]">${recipient}</a>. If your email app does not open automatically, click the address above.`;
+    feedback.classList.remove('hidden');
+
+    window.location.href = mailtoUrl;
+  });
+</script>

@@ -1,0 +1,125 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="home" class="relative overflow-hidden border-b border-[#252B29]/12 py-16 sm:py-20 lg:py-28">
+  <div class="container-editorial grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+    <!-- Left Column: Editorial Intro -->
+    <div>
+      <div class="hero-animate mb-7 flex items-center gap-3">
+        <span class="h-[1px] w-8 bg-[#D7A36A]"></span>
+        <p class="tech-label text-[#183D35]">{site.heroKicker}</p>
+      </div>
+
+      <h1 class="hero-animate hero-delay-1 font-serif-editorial text-[2.75rem] leading-[1.03] font-medium tracking-[-0.025em] text-[#252B29] sm:text-6xl lg:text-[4.35rem]">
+        I build websites that make an <span class="italic text-[#183D35]">impact</span><span class="text-[#D7A36A]">.</span>
+      </h1>
+
+      <p class="hero-animate hero-delay-2 mt-7 max-w-xl text-base leading-7 text-[#737C75] sm:text-lg sm:leading-8">
+        {site.heroDescription}
+      </p>
+
+      <div class="hero-animate hero-delay-3 mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href="#projects"
+          class="focus-ring inline-flex items-center gap-3 bg-[#183D35] px-7 py-4 text-sm font-medium tracking-wide text-[#F4F1E9] transition-all duration-300 hover:bg-[#112C26]"
+        >
+          <span>Explore My Work</span>
+          <span class="text-[#D7A36A]" aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href={site.resume}
+          download
+          class="focus-ring inline-flex items-center gap-3 border border-[#252B29]/25 bg-transparent px-7 py-4 text-sm font-medium tracking-wide text-[#252B29] transition-all duration-300 hover:border-[#183D35] hover:bg-[#E9E3D7]/60"
+        >
+          <span>Download Resume</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="hero-animate hero-delay-4 mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#252B29]/12 pt-6">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block h-2 w-2 rounded-full bg-[#D7A36A]"></span>
+          <span class="font-mono-tech text-xs tracking-wider text-[#252B29] uppercase">
+            {site.location}
+          </span>
+        </div>
+        <span class="hidden h-3 w-[1px] bg-[#252B29]/20 sm:inline-block"></span>
+        <span class="font-mono-tech text-xs tracking-wider text-[#737C75] uppercase">
+          WordPress · WooCommerce · AI Automation
+        </span>
+      </div>
+    </div>
+
+    <!-- Right Column: Architectural Identity Composition -->
+    <div class="hero-animate hero-delay-2 relative mx-auto w-full max-w-[420px]">
+      <!-- Offset Sand Geometric Backing -->
+      <div
+        class="pointer-events-none absolute -top-4 -right-4 h-full w-full border border-[#D7A36A]/45 bg-[#E9E3D7]/70 sm:-top-6 sm:-right-6"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Primary Forest Green Identity Panel -->
+      <div class="relative overflow-hidden border border-[#183D35] bg-[#183D35] p-8 text-[#F4F1E9] shadow-[0_24px_60px_-24px_rgba(24,61,53,0.45)] sm:p-10">
+        <!-- Abstract Architectural SVG Geometry -->
+        <svg
+          class="pointer-events-none absolute -top-10 -right-10 h-64 w-64 text-[#D7A36A]/15"
+          viewBox="0 0 240 240"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="120" cy="120" r="96" stroke="currentColor" stroke-width="1" />
+          <circle cx="120" cy="120" r="64" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+          <line x1="120" y1="0" x2="120" y2="240" stroke="currentColor" stroke-width="0.75" />
+          <line x1="0" y1="120" x2="240" y2="120" stroke="currentColor" stroke-width="0.75" />
+        </svg>
+
+        <!-- Top Registration Bar -->
+        <div class="relative flex items-center justify-between border-b border-[#F4F1E9]/15 pb-5">
+          <span class="font-mono-tech text-[11px] tracking-[0.18em] text-[#D7A36A] uppercase">
+            DEV / IDENTITY
+          </span>
+          <span class="font-mono-tech text-[11px] tracking-[0.18em] text-[#F4F1E9]/60 uppercase">
+            FOLIO · 2026
+          </span>
+        </div>
+
+        <!-- Centerpiece Monogram & Experience Figure -->
+        <div class="relative my-10 flex items-end justify-between gap-4">
+          <div>
+            <span class="block font-serif-editorial text-7xl leading-none font-normal tracking-tight text-[#F4F1E9] sm:text-8xl">
+              RB
+            </span>
+            <span class="mt-3 block font-mono-tech text-[11px] tracking-[0.2em] text-[#D7A36A] uppercase">
+              {site.role}
+            </span>
+          </div>
+
+          <div class="border-l border-[#F4F1E9]/20 pl-5 text-right">
+            <span class="block font-serif-editorial text-3xl leading-none text-[#D7A36A]">02+</span>
+            <span class="mt-1.5 block font-mono-tech text-[10px] tracking-[0.16em] text-[#F4F1E9]/70 uppercase">
+              Years Exp.
+            </span>
+          </div>
+        </div>
+
+        <!-- Editorial Identity Ledger -->
+        <dl class="relative space-y-3 border-t border-[#F4F1E9]/15 pt-6 text-xs">
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="font-mono-tech text-[10px] tracking-[0.16em] text-[#F4F1E9]/55 uppercase">Specialty</dt>
+            <dd class="text-right font-medium text-[#F4F1E9]">Custom WordPress & Plugins</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="font-mono-tech text-[10px] tracking-[0.16em] text-[#F4F1E9]/55 uppercase">Builders</dt>
+            <dd class="text-right font-medium text-[#F4F1E9]">Bricks Builder & Elementor Pro</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="font-mono-tech text-[10px] tracking-[0.16em] text-[#F4F1E9]/55 uppercase">Automation</dt>
+            <dd class="text-right font-medium text-[#D7A36A]">Make.com · n8n · AI APIs</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

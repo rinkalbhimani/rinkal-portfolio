@@ -1,0 +1,67 @@
+---
+import { experience } from '../data/site';
+---
+
+<section id="experience" class="border-b border-[#252B29]/12 bg-[#E9E3D7] py-20 sm:py-28">
+  <div class="container-editorial">
+    <!-- Section Header -->
+    <div class="reveal mb-14 max-w-2xl">
+      <div class="mb-4 flex items-center gap-3">
+        <span class="font-mono-tech text-xs tracking-[0.18em] text-[#183D35]">03</span>
+        <span class="h-[1px] w-6 bg-[#252B29]/25"></span>
+        <span class="tech-label text-[#737C75]">Career Timeline</span>
+      </div>
+      <h2 class="editorial-heading text-3xl text-[#183D35] sm:text-4xl lg:text-5xl">
+        Professional Experience
+      </h2>
+    </div>
+
+    <!-- Refined Editorial Timeline -->
+    <div class="space-y-10">
+      {
+        experience.map((job) => (
+          <article class="reveal relative grid gap-8 border-t border-[#252B29]/18 pt-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
+            <!-- Left Metadata Column -->
+            <div class="flex flex-col justify-between gap-4 border-l-2 border-[#D7A36A] pl-5 lg:border-l-0 lg:pl-0">
+              <div>
+                <p class="font-mono-tech text-xs font-bold tracking-[0.16em] text-[#183D35] uppercase">
+                  {job.period}
+                </p>
+                <p class="mt-2 font-mono-tech text-xs tracking-[0.14em] text-[#737C75] uppercase">
+                  {job.location}
+                </p>
+              </div>
+              <div class="hidden h-[1px] w-12 bg-[#D7A36A] lg:block"></div>
+            </div>
+
+            <!-- Right Role & Responsibilities Column -->
+            <div class="border border-[#252B29]/12 bg-[#FFFFFF] p-7 sm:p-10">
+              <div class="border-b border-[#252B29]/10 pb-6">
+                <h3 class="font-serif-editorial text-2xl font-medium text-[#252B29] sm:text-3xl">
+                  {job.role}
+                </h3>
+                <p class="mt-2 font-mono-tech text-xs tracking-[0.12em] text-[#183D35] uppercase">
+                  {job.company}
+                </p>
+              </div>
+
+              <p class="tech-label mt-6 mb-4 text-[#737C75]">Key Responsibilities</p>
+              <ul class="space-y-3.5">
+                {
+                  job.points.map((point, idx) => (
+                    <li class="flex items-start gap-4 text-sm leading-7 text-[#252B29]/85 sm:text-base">
+                      <span class="mt-1 font-mono-tech text-xs text-[#D7A36A]">
+                        0{idx + 1}
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
