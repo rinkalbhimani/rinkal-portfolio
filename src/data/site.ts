@@ -21,8 +21,16 @@ export const site = {
   ],
   education: {
     degree: "Bachelor's Degree",
-    institution: 'Saurashtra University',
+    college: 'Lt. M. J. Kundaliya Arts, Commerce and Computer Science Mahila College',
+    university: 'Saurashtra University',
     period: '2021–2024',
+    academicProject: {
+      title: 'Academic Project – JB JEWEL',
+      category: 'E-commerce Website',
+      description:
+        'College academic e-commerce website project focused on product presentation and online shopping experience.',
+      tags: ['WordPress', 'E-commerce', 'CSS'],
+    },
   },
 };
 
@@ -134,6 +142,7 @@ export interface ProjectItem {
   tags: string[];
   outcome: string;
   link?: string;
+  linkLabel?: string;
   featured?: boolean;
   details: {
     focus: string;
@@ -141,7 +150,6 @@ export interface ProjectItem {
   };
 }
 
-// Existing portfolio projects are intentionally retained. All 11 projects preserved.
 export const projects: ProjectItem[] = [
   {
     number: '01',
@@ -160,34 +168,6 @@ export const projects: ProjectItem[] = [
   },
   {
     number: '02',
-    title: 'Student Management System',
-    type: 'WordPress Plugin',
-    description:
-      'A custom plugin concept for managing student information and organizing records within WordPress.',
-    tags: ['WordPress', 'PHP', 'MySQL'],
-    outcome: 'Custom plugin functionality',
-    details: {
-      focus: 'Structured record management inside the WordPress admin environment.',
-      implementation:
-        'Built custom PHP plugin logic backed by MySQL data handling to organize and manage student records directly within WordPress.',
-    },
-  },
-  {
-    number: '03',
-    title: 'WooCommerce Variable Product Pricing',
-    type: 'WooCommerce Extension',
-    description:
-      'A WooCommerce customization focused on variable product price display, sale badge controls and variation-based price updates.',
-    tags: ['WooCommerce', 'PHP', 'JavaScript'],
-    outcome: 'Dynamic product pricing UI',
-    details: {
-      focus: 'Clearer pricing feedback for variable products with multiple options.',
-      implementation:
-        'Extended WooCommerce templates and hooks with PHP and JavaScript to update displayed prices dynamically per variation and control sale badge visibility.',
-    },
-  },
-  {
-    number: '04',
     title: 'Website Details Fetcher',
     type: 'AI Automation Workflow',
     description:
@@ -201,7 +181,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    number: '05',
+    number: '03',
     title: 'Content Publishing Automation',
     type: 'Marketing Automation',
     description:
@@ -215,21 +195,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    number: '06',
-    title: 'JB JEWEL',
-    type: 'E-commerce Website',
-    description:
-      'An e-commerce project created as part of academic work, focused on product presentation and online shopping experience.',
-    tags: ['WordPress', 'E-commerce', 'CSS'],
-    outcome: 'E-commerce project',
-    details: {
-      focus: 'Visual product presentation and storefront navigation for jewelry.',
-      implementation:
-        'Designed and styled an academic WordPress e-commerce storefront with custom CSS focused on product browsing.',
-    },
-  },
-  {
-    number: '07',
+    number: '04',
     title: 'Think Pink Realty',
     type: 'Real Estate Website · Full Stack Development',
     description:
@@ -245,7 +211,7 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    number: '08',
+    number: '05',
     title: 'AI-Powered Social Media & Blog Publishing Automation',
     type: 'Make.com Workflow',
     description:
@@ -260,12 +226,14 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    number: '09',
+    number: '06',
     title: 'Seaways Machinery',
     type: 'Client Website',
     description: 'Website development and maintenance as part of client website work.',
     tags: ['WordPress', 'Website Development', 'Maintenance'],
     outcome: 'Client website development & maintenance',
+    link: 'https://seawaysmachinery.com/',
+    linkLabel: 'Visit Website',
     details: {
       focus: 'Ongoing client website development, updates, and reliability.',
       implementation:
@@ -273,12 +241,14 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    number: '10',
+    number: '07',
     title: 'Way Better Laser Clinic',
     type: 'Client Website',
     description: 'Website development and maintenance as part of client website work.',
     tags: ['WordPress', 'Website Development', 'Maintenance'],
     outcome: 'Client website development & maintenance',
+    link: 'https://waybetterlaserclinic.ie/',
+    linkLabel: 'Visit Website',
     details: {
       focus: 'Client website development and continuous maintenance support.',
       implementation:
@@ -286,12 +256,14 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    number: '11',
+    number: '08',
     title: 'Spice Bazaar',
     type: 'Shopify Store',
     description: 'Shopify store management and maintenance.',
     tags: ['Shopify', 'E-commerce', 'Store Management'],
     outcome: 'Shopify store management & maintenance',
+    link: 'https://spicebazaar.lv/',
+    linkLabel: 'Visit Website',
     details: {
       focus: 'Day-to-day Shopify storefront administration and upkeep.',
       implementation:
